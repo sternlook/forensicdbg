@@ -10,8 +10,8 @@ installed separately from [forensicdbg.com](https://www.forensicdbg.com/). It ad
 - The forensicdbg-investigation skill, which tells the assistant which tools to call, and in what order, for a
   crash, hang, deadlock or heap corruption in a native Windows program.
 
-Install ForensicDbg 1.1 or later first (the x64 installer on 64-bit Windows, ARM64 on ARM64 Windows, x86 only on
-32-bit Windows). Then, in Claude Code:
+Install ForensicDbg 1.1 or later first (the x64 installer on 64-bit Windows, ARM64 on ARM64 Windows, x86 on 32-bit
+Windows). Then, in Claude Code:
 
 ```
 /plugin install forensicdbg --marketplace sternlook/forensicdbg
