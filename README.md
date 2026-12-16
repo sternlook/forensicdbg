@@ -16,10 +16,11 @@ programs, attaches to a running process, and runs a program under the debugger. 
 
 ForensicMcp, its MCP server, lets an AI assistant do the same on its own: open a dump, attach to a process, or, if you
 allow it, run a program it has built, and then ask for the exception triage, every thread's stack, locals, typed objects, memory, the
-heap, locks and the wait graph of a deadlock, as structured results. Its tools read the dump or process, and change
-nothing in it, except: attach, break and continue stop and resume a running process; save_dump writes a new dump file;
-report_problem sends a report only when you ask; enter_license saves a license key you give it; launch stays off until
-you turn it on.
+heap, locks and the wait graph of a deadlock, as structured results. Its tools read the dump or process, and never
+write to its memory. The exceptions: attach, break and continue stop and resume a running process; attach with
+stop_on_exit sets a hardware breakpoint in its threads until it lets the process go; save_dump writes a new dump file;
+report_problem sends a report when you ask; enter_license saves a license key you give it; launch stays off until you
+turn it on.
 
 ## Install
 
