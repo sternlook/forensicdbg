@@ -1,0 +1,96 @@
+# ForensicDbg for AI assistants
+
+ForensicDbg is commercial software from Stern Look, used under its
+[End-User License Agreement](https://www.forensicdbg.com/eula). This repository holds no
+ForensicDbg source code. It holds only the files that connect an AI assistant to an installed copy of ForensicDbg: a
+Claude Code plugin, an agent skill, configuration examples and an MCP registry entry. The MIT License in
+[LICENSE](LICENSE) covers these files only. It grants no rights to ForensicDbg itself, and no right to use the
+ForensicDbg or Stern Look names.
+
+## What it is
+
+Windows crash dump debugger: tells you why it crashed, in a window or through your AI assistant.
+
+It's a debugger for native Windows programs in user mode. It opens crash dumps (`.dmp`) of x86, x64 and ARM64
+programs, attaches to a running process, and runs a program under the debugger. It does not step or set breakpoints.
+
+ForensicMcp, its MCP server, lets an AI assistant do the same on its own: open a dump, attach to a process, or, if you
+allow it, run a program it has built, and then ask for the exception triage, every thread's stack, locals, typed objects, memory, the
+heap, locks and the wait graph of a deadlock, as structured results. It can't change a dump, the memory of a process,
+or ForensicDbg's settings.
+
+## Install
+
+1. Install ForensicDbg 1.1 or later from
+   [forensicdbg.com](https://www.forensicdbg.com/download?utm_source=github&utm_medium=listing&utm_campaign=listings):
+   the x64 installer on 64-bit Windows (it debugs 32-bit programs too), ARM64 on ARM64 Windows, x86 only on 32-bit
+   Windows. ForensicMcp is installed with it.
+2. Add it to your assistant.
+
+**Claude Code**, the server and the skill together, from this repository's plugin marketplace:
+
+```
+claude plugin marketplace add sternlook/forensicdbg
+claude plugin install forensicdbg@forensicdbg
+```
+
+Or the server alone:
+
+```
+claude mcp add --scope user ForensicDbg -- "C:\Program Files\ForensicDbg\Bin\ForensicMcp.exe"
+```
+
+**GitHub Copilot CLI**:
+
+```
+copilot mcp add ForensicDbg -- "C:\Program Files\ForensicDbg\Bin\ForensicMcp.exe"
+```
+
+The path is the same for every installer in step 1: `Bin` is the folder of the programs for your Windows. If Windows
+isn't on drive C, use your Program Files folder; the plugin finds it by itself. The plugin starts the server by this
+path, so Claude Code needs no restart after you install ForensicDbg. If you installed the plugin first, the server
+shows as failed in `/mcp`: install ForensicDbg, then choose **Reconnect** from the server's menu in `/mcp`.
+
+**Updates.** Claude Code doesn't update plugins from this marketplace by itself unless you turn auto-update on for it.
+Each ForensicDbg release updates the plugin here. To get it, run `claude plugin update forensicdbg@forensicdbg`, or
+use `/plugin` > Marketplaces > Update in Claude Code.
+
+ForensicDbg's [AI Assistants help page](https://static.forensicdbg.com/help/mcp.html) has the details for each
+assistant: checking it's connected, letting its tools run without a prompt each time, adding the skill by hand, and
+letting it run programs under the debugger.
+
+## Then
+
+Ask your assistant about a crash: "Open C:\dumps\app.dmp and find out why it crashed." The server tells the assistant
+what it is for, and the skill names the tools to call and in what order.
+
+## Your data
+
+ForensicDbg doesn't send us the crash dumps, processes or memory you examine, except in a crash report or problem
+report you choose to send. A crash report of ForensicDbg itself can hold parts of what it was showing. When an AI
+assistant uses ForensicMcp, what ForensicMcp returns, which includes data from the dump or process, goes to that
+assistant, under its provider's terms. Under an online license, ForensicDbg sends our server the license, the versions
+of ForensicDbg and Windows, the processor architecture, and a random id and the time of each assistant session, and nothing about the dump. A Trial
+also sends a hash that identifies the computer. To find symbols and source files, ForensicDbg asks symbol and source
+servers for them by the names of the modules and files it needs: Microsoft's symbol server by default, the host that
+a program's PDB names for its source files (Source Link), and others only if you turn them on in Settings or add them
+yourself. The
+[privacy policy](https://www.forensicdbg.com/privacy) says what is sent, why, and for how long it
+is kept.
+
+The plugin's `network.hosts` lists the fixed hosts ForensicDbg can contact, by default or once you turn them on. It
+also downloads source files from the host that a program's PDB names (Source Link), and you can add symbol servers of
+your own.
+
+## Licensing and support
+
+- [Pricing and licenses](https://www.forensicdbg.com/pricing-plans?utm_source=github&utm_medium=listing&utm_campaign=listings)
+- [End-User License Agreement](https://www.forensicdbg.com/eula)
+- [Privacy policy](https://www.forensicdbg.com/privacy)
+- [Support](https://www.forensicdbg.com/contact), or **Help > Report a Problem** in ForensicDbg
+  ([how](https://static.forensicdbg.com/help/report-a-problem.html))
+
+Issues about the files in this repository are welcome here. For problems with ForensicDbg itself, use Report a Problem
+in ForensicDbg, which reaches our support queue.
+
+ForensicDbg is a product of Stern Look.

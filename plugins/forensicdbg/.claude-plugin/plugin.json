@@ -1,0 +1,24 @@
+{
+  "name": "forensicdbg",
+  "version": "1.1.0",
+  "description": "Connects Claude Code to an installed ForensicDbg (commercial, Windows): its MCP server and its investigation skill. Install ForensicDbg first from forensicdbg.com.",
+  "author": {
+    "name": "Stern Look",
+    "url": "https://www.forensicdbg.com/"
+  },
+  "homepage": "https://static.forensicdbg.com/help/mcp.html",
+  "license": "MIT",
+  "network": {
+    "hosts": [
+      "api.forensicdbg.com",
+      "download.forensicdbg.com",
+      "msdl.microsoft.com",
+      "submit.backtrace.io",
+      "chromium-browser-symsrv.commondatastorage.googleapis.com",
+      "symbols.mozilla.org",
+      "driver-symbols.nvidia.com",
+      "download.amd.com",
+      "raw.githubusercontent.com"
+    ]
+  }
+}

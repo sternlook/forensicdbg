@@ -1,0 +1,15 @@
+{
+  "name": "forensicdbg",
+  "description": "Stern Look's plugin for ForensicDbg, the Windows crash dump debugger: connects Claude Code to an installed copy.",
+  "owner": {
+    "name": "Stern Look",
+    "url": "https://www.forensicdbg.com/"
+  },
+  "plugins": [
+    {
+      "name": "forensicdbg",
+      "source": "./plugins/forensicdbg",
+      "description": "Connects Claude Code to an installed ForensicDbg: its MCP server and its investigation skill, for native Windows crashes, hangs, deadlocks and heap corruption."
+    }
+  ]
+}

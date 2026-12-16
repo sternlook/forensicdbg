@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "ForensicDbg": {
+      "command": "${ProgramFiles}\\ForensicDbg\\Bin\\ForensicMcp.exe"
+    }
+  }
+}
