@@ -16,8 +16,10 @@ programs, attaches to a running process, and runs a program under the debugger. 
 
 ForensicMcp, its MCP server, lets an AI assistant do the same on its own: open a dump, attach to a process, or, if you
 allow it, run a program it has built, and then ask for the exception triage, every thread's stack, locals, typed objects, memory, the
-heap, locks and the wait graph of a deadlock, as structured results. It can't change a dump, the memory of a process,
-or ForensicDbg's settings.
+heap, locks and the wait graph of a deadlock, as structured results. Its tools read the dump or process, and change
+nothing in it, except: attach, break and continue stop and resume a running process; save_dump writes a new dump file;
+report_problem sends a report only when you ask; enter_license saves a license key you give it; launch stays off until
+you turn it on.
 
 ## Install
 
@@ -44,6 +46,26 @@ claude mcp add --scope user ForensicDbg -- "C:\Program Files\ForensicDbg\Bin\For
 ```
 copilot mcp add ForensicDbg -- "C:\Program Files\ForensicDbg\Bin\ForensicMcp.exe"
 ```
+
+**Codex** (the CLI and the app share their settings):
+
+```
+codex mcp add forensicdbg -- "C:\Program Files\ForensicDbg\Bin\ForensicMcp.exe"
+```
+
+**Claude Desktop**: in Claude choose File > Settings..., then Developer, and Edit Config in the Local MCP servers panel.
+Add this to the `mcpServers` object, save, and restart Claude with File > Exit:
+
+```
+"ForensicDbg": {
+  "command": "C:\\Program Files\\ForensicDbg\\Bin\\ForensicMcp.exe"
+}
+```
+
+**Any other assistant** that can start a local MCP server (stdio): the command is
+`C:\Program Files\ForensicDbg\Bin\ForensicMcp.exe`, with no arguments.
+
+<!-- VS Code (Copilot), Visual Studio and Cursor: add only once Help covers them (Product Marketing). -->
 
 The path is the same for every installer in step 1: `Bin` is the folder of the programs for your Windows. If Windows
 isn't on drive C, use your Program Files folder; the plugin finds it by itself. The plugin starts the server by this
