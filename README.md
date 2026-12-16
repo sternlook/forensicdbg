@@ -51,9 +51,17 @@ isn't on drive C, use your Program Files folder; the plugin finds it by itself. 
 path, so Claude Code needs no restart after you install ForensicDbg. If you installed the plugin first, the server
 shows as failed in `/mcp`: install ForensicDbg, then choose **Reconnect** from the server's menu in `/mcp`.
 
+The plugin's tools are named `mcp__plugin_forensicdbg_ForensicDbg__*`, so a permission rule for `mcp__ForensicDbg__*`
+doesn't cover them: add the rule `mcp__plugin_forensicdbg_ForensicDbg__*` in `/permissions` to let them run without a
+prompt.
+
+If you added the server or the skill by hand before, remove them when you install the plugin, or Claude Code has each
+twice: run `claude mcp remove ForensicDbg --scope user`, and `rmdir` the `forensicdbg-investigation` link in
+`%USERPROFILE%\.claude\skills`.
+
 **Updates.** Claude Code doesn't update plugins from this marketplace by itself unless you turn auto-update on for it.
-Each ForensicDbg release updates the plugin here. To get it, run `claude plugin update forensicdbg@forensicdbg`, or
-use `/plugin` > Marketplaces > Update in Claude Code.
+Each ForensicDbg release updates the plugin here. To get it, run `claude plugin marketplace update forensicdbg`, then
+`claude plugin update forensicdbg@forensicdbg`, and restart Claude Code.
 
 ForensicDbg's [AI Assistants help page](https://static.forensicdbg.com/help/mcp.html) has the details for each
 assistant: checking it's connected, letting its tools run without a prompt each time, adding the skill by hand, and

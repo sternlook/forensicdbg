@@ -17,7 +17,7 @@ Install ForensicDbg 1.1 or later first (the x64 installer on 64-bit Windows, ARM
 /plugin install forensicdbg --marketplace sternlook/forensicdbg
 ```
 
-(Claude Code 2.1.275 or later. With an earlier version, run `/plugin marketplace add sternlook/forensicdbg`, then
+(If your Claude Code doesn't know `--marketplace`, run `/plugin marketplace add sternlook/forensicdbg`, then
 `/plugin install forensicdbg@forensicdbg`.) The repository's
 [README](../../README.md) has the install commands, what is sent where ("Your data"), and the licensing. The files in
 this repository are under the MIT License; ForensicDbg itself is under its
