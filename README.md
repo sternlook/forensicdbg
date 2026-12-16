@@ -18,8 +18,9 @@ ForensicMcp, its MCP server, lets an AI assistant do the same on its own: open a
 allow it, run a program it has built, and then ask for the exception triage, every thread's stack, locals, typed objects, memory, the
 heap, locks and the wait graph of a deadlock, as structured results. Its tools read the dump or process, and never
 write to its memory. The exceptions: attach, break and continue stop and resume a running process; attach starts a
-short thread in it, as any debugger does when it attaches (Windows makes that thread, with its stack); attach with
-stop_on_exit sets a hardware breakpoint in its threads until it lets the process go; save_dump writes a new dump file;
+short thread in it, as any debugger does when it attaches (Windows makes that thread, with its stack); while it is
+attached, Windows marks the process as being debugged, which a program can check (IsDebuggerPresent) and act on; attach
+with stop_on_exit sets a hardware breakpoint in its threads until it lets the process go; save_dump writes a new dump file;
 report_problem sends a report when you ask; enter_license saves a license key you give it; launch stays off until you
 turn it on.
 
