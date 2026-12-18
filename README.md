@@ -26,7 +26,7 @@ turn it on.
 
 ## Install
 
-1. Install ForensicDbg 1.1 or later from
+1. Install ForensicDbg 1.0.323 or later from
    [forensicdbg.com](https://www.forensicdbg.com/download?utm_source=github&utm_medium=listing&utm_campaign=listings):
    the x64 installer on 64-bit Windows (it debugs 32-bit programs too), ARM64 on ARM64 Windows, x86 on 32-bit Windows. ForensicMcp is installed with it.
 2. Add it to your assistant.
