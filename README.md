@@ -50,6 +50,34 @@ claude mcp add --scope user ForensicDbg -- "C:\Program Files\ForensicDbg\Bin\For
 copilot mcp add ForensicDbg -- "C:\Program Files\ForensicDbg\Bin\ForensicMcp.exe"
 ```
 
+**GitHub Copilot in VS Code** (1.143 or later, in a local window): VS Code and Copilot CLI share one settings file, so the `copilot mcp add` command above sets up both. Without the CLI, add ForensicDbg to the `mcpServers` object of `%USERPROFILE%\.copilot\mcp-config.json`:
+
+```
+"ForensicDbg": {
+  "type": "stdio",
+  "command": "C:\\Program Files\\ForensicDbg\\Bin\\ForensicMcp.exe",
+  "args": [],
+  "tools": ["*"]
+}
+```
+
+**Visual Studio 2022** (17.14 or later): add ForensicDbg to the `servers` object of `%USERPROFILE%\.mcp.json`, then in Copilot Chat's Agent mode tick ForensicDbg in the tools list. Name it in your request ("Using ForensicDbg, open ..."), because Copilot doesn't always turn to it by itself:
+
+```
+"ForensicDbg": {
+  "type": "stdio",
+  "command": "C:\\Program Files\\ForensicDbg\\Bin\\ForensicMcp.exe"
+}
+```
+
+**Cursor**: add ForensicDbg to the `mcpServers` object of `%USERPROFILE%\.cursor\mcp.json`, keeping the inner quotes:
+
+```
+"ForensicDbg": {
+  "command": "\"C:\\Program Files\\ForensicDbg\\Bin\\ForensicMcp.exe\""
+}
+```
+
 **Codex CLI**:
 
 ```
@@ -68,8 +96,6 @@ Add this to the `mcpServers` object, save, and restart Claude with File > Exit:
 **Any other assistant** that can start a local MCP server (stdio): the command is
 `C:\Program Files\ForensicDbg\Bin\ForensicMcp.exe`, with no arguments.
 
-<!-- VS Code (Copilot), Visual Studio and Cursor: add only once Help covers them (Product Marketing). -->
-
 The path is the same for every installer in step 1: `Bin` is the folder of the programs for your Windows. If Windows
 isn't on drive C, use your Program Files folder; the plugin finds it by itself. The plugin starts the server by this
 path, so Claude Code needs no restart after you install ForensicDbg. If you installed the plugin first, the server
@@ -87,7 +113,7 @@ twice: run `claude mcp remove ForensicDbg --scope user`, and `rmdir` the `forens
 Each ForensicDbg release updates the plugin here. To get it, run `claude plugin marketplace update forensicdbg`, then
 `claude plugin update forensicdbg@forensicdbg`, and restart Claude Code.
 
-ForensicDbg's [AI Assistants help page](https://static.forensicdbg.com/help/mcp.html) has the details for each
+ForensicDbg's [AI Tools Setup help page](https://static.forensicdbg.com/help/ai-setup.html) has the details for each
 assistant: checking it's connected, letting its tools run without a prompt each time, adding the skill by hand, and
 letting it run programs under the debugger.
 
