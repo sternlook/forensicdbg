@@ -50,7 +50,7 @@ claude mcp add --scope user ForensicDbg -- "C:\Program Files\ForensicDbg\Bin\For
 copilot mcp add ForensicDbg -- "C:\Program Files\ForensicDbg\Bin\ForensicMcp.exe"
 ```
 
-**Codex** (the CLI and the app share their settings):
+**Codex CLI**:
 
 ```
 codex mcp add forensicdbg -- "C:\Program Files\ForensicDbg\Bin\ForensicMcp.exe"
