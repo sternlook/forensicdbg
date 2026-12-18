@@ -12,7 +12,7 @@ ForensicDbg or Stern Look names.
 Windows crash dump debugger: tells you why it crashed, in a window or through your AI assistant.
 
 It's a debugger for native Windows programs in user mode. It opens crash dumps (`.dmp`) of x86, x64 and ARM64
-programs, attaches to a running process, and runs a program under the debugger. It does not step or set breakpoints.
+programs, attaches to a running process, and runs a program under the debugger. You can't step through code or set breakpoints with it.
 
 ForensicMcp, its MCP server, lets an AI assistant do the same on its own: open a dump, attach to a process, or, if you
 allow it, run a program it has built, and then ask for the exception triage, every thread's stack, locals, typed objects, memory, the
