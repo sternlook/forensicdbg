@@ -9,7 +9,7 @@ ForensicDbg or Stern Look names.
 
 ## What it is
 
-Windows crash dump debugger: tells you why it crashed, in a window or through your AI assistant.
+Windows crash dump debugger: shows what failed and where, in a window or through your AI assistant.
 
 It's a debugger for native Windows programs in user mode. It opens crash dumps (`.dmp`) of x86, x64 and ARM64
 programs, attaches to a running process, and runs a program under the debugger. You can't step through code or set breakpoints with it.

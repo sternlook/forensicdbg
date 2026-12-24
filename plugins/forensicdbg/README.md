@@ -1,6 +1,6 @@
 # ForensicDbg plugin for Claude Code
 
-Windows crash dump debugger: tells you why it crashed, in a window or through your AI assistant.
+Windows crash dump debugger: shows what failed and where, in a window or through your AI assistant.
 
 This plugin connects Claude Code to an installed copy of ForensicDbg, which is commercial software from Stern Look and
 installed separately from [forensicdbg.com](https://www.forensicdbg.com/). It adds two things:
