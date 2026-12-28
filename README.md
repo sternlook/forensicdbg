@@ -21,8 +21,8 @@ write to its memory. The exceptions: attach, break and continue stop and resume 
 short thread in it, as any debugger does when it attaches (Windows makes that thread, with its stack); while it is
 attached, Windows marks the process as being debugged, which a program can check (IsDebuggerPresent) and act on; attach
 with stop_on_exit sets a hardware breakpoint in its threads until it lets the process go; save_dump writes a new dump file;
-report_problem sends a report when you ask; enter_license saves a license key you give it; launch stays off until you
-turn it on.
+report_problem sends a report when you ask; enter_license saves a license key you give it; start_trial (1.1 and later)
+starts this computer's free trial, only after you tell the assistant to; launch stays off until you turn it on.
 
 ## Install
 
@@ -128,8 +128,9 @@ ForensicDbg doesn't send us the crash dumps, processes or memory you examine, ex
 report you choose to send. A crash report of ForensicDbg itself can hold parts of what it was showing. When an AI
 assistant uses ForensicMcp, what ForensicMcp returns, which includes data from the dump or process, goes to that
 assistant, under its provider's terms. Under an online license, ForensicDbg sends our server the license, the versions
-of ForensicDbg and Windows, the processor architecture, and a random id and the time of each assistant session, and nothing about the dump. A Trial
-also sends a hash that identifies the computer. To find symbols and source files, ForensicDbg asks symbol and source
+of ForensicDbg and Windows, the processor architecture, and a random id and the time of each assistant session, and nothing about the dump. With no license,
+ForensicDbg sends a hash that identifies the computer when it starts, to check whether the computer can have a Trial, and
+again if you start one. To find symbols and source files, ForensicDbg asks symbol and source
 servers for them by the names of the modules and files it needs: Microsoft's symbol server by default, the host that
 a program's PDB names for its source files (Source Link), and others only if you turn them on in Settings or add them
 yourself. The
