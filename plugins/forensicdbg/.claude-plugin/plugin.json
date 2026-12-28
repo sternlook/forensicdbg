@@ -1,6 +1,6 @@
 {
   "name": "forensicdbg",
-  "version": "1.1.0",
+  "version": "1.1.373",
   "description": "Connects Claude Code to an installed ForensicDbg (commercial, Windows): its MCP server and its investigation skill. Install ForensicDbg first from forensicdbg.com.",
   "author": {
     "name": "Stern Look",
